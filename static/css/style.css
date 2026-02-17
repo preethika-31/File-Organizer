@@ -1,0 +1,16 @@
+body {
+    background-color: #a0cdee;
+    font-family: Arial;
+}
+
+h2 {
+    color: rgb(13, 0, 128);
+}
+
+.hd-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+}

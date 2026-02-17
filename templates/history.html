@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}History{% endblock %}
+
+{% block content %}
+
+<h2>Organize History</h2>
+
+
+<form action="{% url 'undo_last' %}" method="post" style="margin-bottom:20px;">
+  {% csrf_token %}
+  <button type="submit">⬅ Undo Last Organize</button>
+</form>
+
+
+<table border="1">
+  <tr>
+    <th>File</th>
+    <th>Source</th>
+    <th>Target</th>
+    <th>Date</th>
+  </tr>
+
+  {% for r in records %}
+  <tr>
+    <td>{{ r.filename }}</td>
+    <td>{{ r.source_folder }}</td>
+    <td>{{ r.target_folder }}</td>
+    <td>{{ r.organized_at }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+
+{% endblock %}
